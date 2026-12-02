@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+
+if dpkg-query -W -f='${db:Status-Status}' xfce4-wallpapers 2>/dev/null | grep -qx installed; then
+    apt-get purge -y xfce4-wallpapers
+fi
+
+stock_wallpapers=/usr/share/backgrounds/xfce
+if [ -d "$stock_wallpapers" ]; then
+    find "$stock_wallpapers" -mindepth 1 -delete
+    rmdir "$stock_wallpapers"
+fi
+
+wallpaper=/usr/share/backgrounds/derg-os/derg-OS.png
+profile=/usr/share/desktop-base/profiles/xdg-config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+kiosk=/etc/xdg/xfce4/kiosk/xfdesktop.kioskrc
+
+chown root:root \
+    /usr/share/backgrounds/derg-os "$wallpaper" \
+    /usr/share/desktop-base/profiles/xdg-config/xfce4 \
+    /usr/share/desktop-base/profiles/xdg-config/xfce4/xfconf \
+    /usr/share/desktop-base/profiles/xdg-config/xfce4/xfconf/xfce-perchannel-xml \
+    "$profile" \
+    /etc/xdg/xfce4/kiosk "$kiosk"
+chmod 0755 \
+    /usr/share/backgrounds/derg-os \
+    /usr/share/desktop-base/profiles/xdg-config/xfce4 \
+    /usr/share/desktop-base/profiles/xdg-config/xfce4/xfconf \
+    /usr/share/desktop-base/profiles/xdg-config/xfce4/xfconf/xfce-perchannel-xml \
+    /etc/xdg/xfce4/kiosk
+chmod 0644 "$wallpaper" "$profile" "$kiosk"
