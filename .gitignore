@@ -1,0 +1,12 @@
+# Generated build files
+binary/
+chroot/
+cache/
+*.iso
+*.img
+*.log
+*.tmp
+
+# Temporary files
+*~
+.DS_Store
